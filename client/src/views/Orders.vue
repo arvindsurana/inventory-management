@@ -259,7 +259,7 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
+  color: #0d9488;
   font-weight: 500;
   list-style: none;
   user-select: none;
@@ -283,7 +283,7 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
+  color: #0f766e;
   text-decoration: underline;
 }
 
@@ -328,7 +328,7 @@ export default {
 
 /* Submitted orders card */
 .submitted-orders-card {
-  border-left: 3px solid #2563eb;
+  border-left: 3px solid #0d9488;
   margin-bottom: 1.5rem;
 }
 
@@ -340,8 +340,8 @@ export default {
 
 .restocking-badge {
   display: inline-block;
-  background: #dbeafe;
-  color: #1e40af;
+  background: #ccfbf1;
+  color: #115e59;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.2rem 0.6rem;
@@ -350,8 +350,8 @@ export default {
 }
 
 .badge.submitted {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #ccfbf1;
+  color: #115e59;
 }
 
 .col-lead-time {
@@ -360,7 +360,7 @@ export default {
 
 .lead-time {
   font-weight: 600;
-  color: #2563eb;
+  color: #0d9488;
 }
 
 .submitted-table {

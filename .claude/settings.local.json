@@ -9,7 +9,10 @@
       "Bash(taskkill //F //IM chrome.exe)",
       "Bash(netstat -aon)",
       "mcp__playwright__browser_take_screenshot",
-      "mcp__playwright__browser_click"
+      "mcp__playwright__browser_click",
+      "Bash(findstr \":3000 :8001\")",
+      "Bash(findstr LISTENING)",
+      "mcp__playwright__browser_snapshot"
     ]
   }
 }

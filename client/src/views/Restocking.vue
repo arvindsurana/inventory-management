@@ -267,7 +267,7 @@ export default {
 .budget-display {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2563eb;
+  color: #0d9488;
   letter-spacing: -0.025em;
 }
 
@@ -301,25 +301,25 @@ export default {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #0d9488;
   cursor: pointer;
   border: 2px solid white;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 1px 4px rgba(13, 148, 136, 0.4);
   transition: box-shadow 0.2s ease;
 }
 
 .budget-slider::-webkit-slider-thumb:hover {
-  box-shadow: 0 1px 8px rgba(37, 99, 235, 0.6);
+  box-shadow: 0 1px 8px rgba(13, 148, 136, 0.6);
 }
 
 .budget-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #0d9488;
   cursor: pointer;
   border: 2px solid white;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 1px 4px rgba(13, 148, 136, 0.4);
 }
 
 .budget-input {
@@ -336,8 +336,8 @@ export default {
 }
 
 .budget-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
   background: white;
 }
 
@@ -475,7 +475,7 @@ tfoot tr {
 
 .budget-bar-fill {
   height: 100%;
-  background: #2563eb;
+  background: #0d9488;
   border-radius: 4px;
   transition: width 0.3s ease;
 }
@@ -494,7 +494,7 @@ tfoot tr {
 /* Place Order Button */
 .place-order-btn {
   padding: 0.75rem 2rem;
-  background: #2563eb;
+  background: #0d9488;
   color: white;
   border: none;
   border-radius: 8px;
@@ -507,8 +507,8 @@ tfoot tr {
 }
 
 .place-order-btn:hover:not(:disabled) {
-  background: #1d4ed8;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  background: #0f766e;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
   transform: translateY(-1px);
 }
 

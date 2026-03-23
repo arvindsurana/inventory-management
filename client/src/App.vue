@@ -297,8 +297,8 @@ body {
   left: 0;
   height: 100vh;
   width: 240px;
-  background: #ffffff;
-  border-right: 1px solid #e2e8f0;
+  background: #0f172a;
+  border-right: 1px solid #1e293b;
   z-index: 200;
   display: flex;
   flex-direction: column;
@@ -317,7 +317,7 @@ body {
   align-items: center;
   height: 64px;
   padding: 0 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #1e293b;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -332,14 +332,14 @@ body {
 .logo-name {
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #ffffff;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
 .logo-subtitle {
   font-size: 0.688rem;
-  color: #64748b;
+  color: #94a3b8;
   font-weight: 400;
   line-height: 1.2;
 }
@@ -347,7 +347,7 @@ body {
 .logo-initials {
   width: 36px;
   height: 36px;
-  background: #2563eb;
+  background: #0d9488;
   color: #ffffff;
   border-radius: 8px;
   display: flex;
@@ -376,7 +376,7 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding: 0.625rem 0.75rem;
-  color: #64748b;
+  color: #94a3b8;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.875rem;
@@ -388,14 +388,14 @@ body {
 }
 
 .nav-item:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #1e293b;
+  color: #e2e8f0;
 }
 
 .nav-item.active {
-  background: #eff6ff;
-  color: #2563eb;
-  border-left-color: #2563eb;
+  background: rgba(13, 148, 136, 0.15);
+  color: #5eead4;
+  border-left-color: #0d9488;
 }
 
 .nav-icon {
@@ -429,8 +429,8 @@ body {
 
 .sidebar.collapsed .nav-item.active {
   border-left-color: transparent;
-  background: #eff6ff;
-  color: #2563eb;
+  background: rgba(13, 148, 136, 0.15);
+  color: #5eead4;
 }
 
 .sidebar.collapsed .nav-item::after {
@@ -481,7 +481,7 @@ body {
   width: 100%;
   background: none;
   border: none;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #1e293b;
   color: #64748b;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -489,8 +489,8 @@ body {
 }
 
 .collapse-toggle:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #1e293b;
+  color: #e2e8f0;
 }
 
 /* ─── Content area ───────────────────────────────────────────── */
@@ -616,7 +616,7 @@ body {
 }
 
 .stat-card.info .stat-value {
-  color: #2563eb;
+  color: #0d9488;
 }
 
 /* ─── Card ───────────────────────────────────────────────────── */
@@ -715,8 +715,8 @@ tbody tr:hover {
 }
 
 .badge.info {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #ccfbf1;
+  color: #115e59;
 }
 
 .badge.increasing {
@@ -745,8 +745,8 @@ tbody tr:hover {
 }
 
 .badge.low {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #ccfbf1;
+  color: #115e59;
 }
 
 /* ─── Loading / Error ────────────────────────────────────────── */
@@ -788,8 +788,8 @@ tbody tr:hover {
 
   .sidebar .nav-item.active {
     border-left-color: transparent;
-    background: #eff6ff;
-    color: #2563eb;
+    background: rgba(13, 148, 136, 0.15);
+    color: #5eead4;
   }
 
   .sidebar .nav-item::after {
