@@ -433,6 +433,57 @@ def get_restocking_orders():
     return submitted_restocking_orders
 
 
+# --- Tasks endpoints ---
+in_memory_tasks = []
+
+class TaskCreate(BaseModel):
+    title: str
+    priority: str = "medium"
+    dueDate: str = ""
+
+class TaskItem(BaseModel):
+    id: str
+    title: str
+    priority: str = "medium"
+    dueDate: str = ""
+    status: str = "pending"
+
+@app.get("/api/tasks", response_model=List[TaskItem])
+def get_tasks():
+    """Get all tasks."""
+    return in_memory_tasks
+
+@app.post("/api/tasks", response_model=TaskItem)
+def create_task(request: TaskCreate):
+    """Create a new task."""
+    import uuid
+    task = {
+        "id": str(uuid.uuid4()),
+        "title": request.title,
+        "priority": request.priority,
+        "dueDate": request.dueDate,
+        "status": "pending"
+    }
+    in_memory_tasks.append(task)
+    return task
+
+@app.delete("/api/tasks/{task_id}")
+def delete_task(task_id: str):
+    """Delete a task."""
+    global in_memory_tasks
+    in_memory_tasks = [t for t in in_memory_tasks if t["id"] != task_id]
+    return {"ok": True}
+
+@app.patch("/api/tasks/{task_id}", response_model=TaskItem)
+def toggle_task(task_id: str):
+    """Toggle a task's status between pending and completed."""
+    task = next((t for t in in_memory_tasks if t["id"] == task_id), None)
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
+    task["status"] = "completed" if task["status"] == "pending" else "pending"
+    return task
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8001)
