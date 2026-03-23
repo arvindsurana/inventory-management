@@ -1,42 +1,139 @@
 <template>
   <div class="app">
-    <header class="top-nav">
-      <div class="nav-container">
-        <div class="logo">
-          <h1>{{ t('nav.companyName') }}</h1>
-          <span class="subtitle">{{ t('nav.subtitle') }}</span>
-        </div>
-        <nav class="nav-tabs">
-          <router-link to="/" :class="{ active: $route.path === '/' }">
-            {{ t('nav.overview') }}
-          </router-link>
-          <router-link to="/inventory" :class="{ active: $route.path === '/inventory' }">
-            {{ t('nav.inventory') }}
-          </router-link>
-          <router-link to="/orders" :class="{ active: $route.path === '/orders' }">
-            {{ t('nav.orders') }}
-          </router-link>
-          <router-link to="/spending" :class="{ active: $route.path === '/spending' }">
-            {{ t('nav.finance') }}
-          </router-link>
-          <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
-            {{ t('nav.demandForecast') }}
-          </router-link>
-          <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
-            Reports
-          </router-link>
-        </nav>
-        <LanguageSwitcher />
-        <ProfileMenu
-          @show-profile-details="showProfileDetails = true"
-          @show-tasks="showTasks = true"
-        />
+    <!-- Sidebar -->
+    <aside class="sidebar" :class="{ collapsed: sidebarCollapsed }">
+      <!-- Logo area -->
+      <div class="sidebar-logo">
+        <template v-if="!sidebarCollapsed">
+          <div class="logo-full">
+            <span class="logo-name">{{ t('nav.companyName') }}</span>
+            <span class="logo-subtitle">{{ t('nav.subtitle') }}</span>
+          </div>
+        </template>
+        <template v-else>
+          <div class="logo-initials">AF</div>
+        </template>
       </div>
-    </header>
-    <FilterBar />
-    <main class="main-content">
-      <router-view />
-    </main>
+
+      <!-- Nav items -->
+      <nav class="sidebar-nav">
+        <router-link
+          to="/"
+          class="nav-item"
+          :class="{ active: $route.path === '/' }"
+          data-tooltip="Overview"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1"/><rect x="2" y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span class="nav-label">Overview</span>
+        </router-link>
+
+        <router-link
+          to="/inventory"
+          class="nav-item"
+          :class="{ active: $route.path === '/inventory' }"
+          data-tooltip="Inventory"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l8-4 8 4-8 4-8-4z"/><path d="M2 6v8l8 4V10"/><path d="M18 6v8l-8 4V10"/></svg>
+          </span>
+          <span class="nav-label">Inventory</span>
+        </router-link>
+
+        <router-link
+          to="/orders"
+          class="nav-item"
+          :class="{ active: $route.path === '/orders' }"
+          data-tooltip="Orders"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 6h6M7 10h6M7 14h4"/></svg>
+          </span>
+          <span class="nav-label">Orders</span>
+        </router-link>
+
+        <router-link
+          to="/spending"
+          class="nav-item"
+          :class="{ active: $route.path === '/spending' }"
+          data-tooltip="Finance"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M10 4v12M7 7.5c0-1 1.3-2 3-2s3 .8 3 2-1.3 2-3 2-3 .8-3 2 1.3 2 3 2 3-.8 3-2"/></svg>
+          </span>
+          <span class="nav-label">Finance</span>
+        </router-link>
+
+        <router-link
+          to="/demand"
+          class="nav-item"
+          :class="{ active: $route.path === '/demand' }"
+          data-tooltip="Demand"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l5-5 3 3 7-9"/><path d="M13 5h5v5"/></svg>
+          </span>
+          <span class="nav-label">Demand</span>
+        </router-link>
+
+        <router-link
+          to="/restocking"
+          class="nav-item"
+          :class="{ active: $route.path === '/restocking' }"
+          data-tooltip="Restocking"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 0113.4-2.8"/><path d="M17 10a7 7 0 01-13.4 2.8"/><path d="M14 3v4h4"/><path d="M6 17v-4H2"/></svg>
+          </span>
+          <span class="nav-label">Restocking</span>
+        </router-link>
+
+        <router-link
+          to="/reports"
+          class="nav-item"
+          :class="{ active: $route.path === '/reports' }"
+          data-tooltip="Reports"
+        >
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="10" width="4" height="8" rx="0.5"/><rect x="8" y="6" width="4" height="12" rx="0.5"/><rect x="14" y="2" width="4" height="16" rx="0.5"/></svg>
+          </span>
+          <span class="nav-label">Reports</span>
+        </router-link>
+      </nav>
+
+      <!-- Collapse toggle -->
+      <button class="collapse-toggle" @click="toggleSidebar" :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+        <template v-if="sidebarCollapsed">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg>
+        </template>
+        <template v-else>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>
+        </template>
+      </button>
+    </aside>
+
+    <!-- Content area (header + main) -->
+    <div class="content-area" :class="{ 'sidebar-collapsed': sidebarCollapsed }">
+      <!-- Top header bar -->
+      <header class="top-header">
+        <div class="top-header-left">
+          <FilterBar />
+        </div>
+        <div class="top-header-right">
+          <LanguageSwitcher />
+          <ProfileMenu
+            @show-profile-details="showProfileDetails = true"
+            @show-tasks="showTasks = true"
+          />
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <router-view />
+      </main>
+    </div>
 
     <ProfileDetailsModal
       :is-open="showProfileDetails"
@@ -80,6 +177,12 @@ export default {
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
     const apiTasks = ref([])
+
+    const sidebarCollapsed = ref(false)
+
+    const toggleSidebar = () => {
+      sidebarCollapsed.value = !sidebarCollapsed.value
+    }
 
     // Merge mock tasks from currentUser with API tasks
     const tasks = computed(() => {
@@ -155,7 +258,9 @@ export default {
       tasks,
       addTask,
       deleteTask,
-      toggleTask
+      toggleTask,
+      sidebarCollapsed,
+      toggleSidebar
     }
   }
 }
@@ -176,103 +281,272 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ─── App layout ─────────────────────────────────────────────── */
+
 .app {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   min-height: 100vh;
 }
 
-.top-nav {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  position: sticky;
+/* ─── Sidebar ────────────────────────────────────────────────── */
+
+.sidebar {
+  position: fixed;
   top: 0;
-  z-index: 100;
+  left: 0;
+  height: 100vh;
+  width: 240px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.2s ease;
+  overflow: hidden;
 }
 
-.nav-container {
-  max-width: 1600px;
-  margin: 0 auto;
+.sidebar.collapsed {
+  width: 64px;
+}
+
+/* Logo area */
+
+.sidebar-logo {
   display: flex;
   align-items: center;
-  padding: 0 2rem;
-  height: 70px;
+  height: 64px;
+  padding: 0 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
-.nav-container > .nav-tabs {
-  margin-left: auto;
-  margin-right: 1rem;
-}
-
-.nav-container > .language-switcher {
-  margin-right: 1rem;
-}
-
-.logo {
+.logo-full {
   display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.125rem;
+  white-space: nowrap;
 }
 
-.logo h1 {
-  font-size: 1.375rem;
+.logo-name {
+  font-size: 1rem;
   font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
-.subtitle {
-  font-size: 0.813rem;
+.logo-subtitle {
+  font-size: 0.688rem;
   color: #64748b;
   font-weight: 400;
-  padding-left: 0.75rem;
-  border-left: 1px solid #e2e8f0;
+  line-height: 1.2;
 }
 
-.nav-tabs {
+.logo-initials {
+  width: 36px;
+  height: 36px;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 8px;
   display: flex;
-  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.813rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  flex-shrink: 0;
 }
 
-.nav-tabs a {
-  padding: 0.625rem 1.25rem;
+/* Nav items */
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
   color: #64748b;
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.938rem;
+  font-size: 0.875rem;
   border-radius: 6px;
-  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
   position: relative;
 }
 
-.nav-tabs a:hover {
-  color: #0f172a;
+.nav-item:hover {
   background: #f1f5f9;
+  color: #0f172a;
 }
 
-.nav-tabs a.active {
-  color: #2563eb;
+.nav-item.active {
   background: #eff6ff;
+  color: #2563eb;
+  border-left-color: #2563eb;
 }
 
-.nav-tabs a.active::after {
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.nav-label {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+/* Collapsed state: hide labels */
+
+.sidebar.collapsed .nav-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CSS tooltip for collapsed nav items */
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 0.625rem;
+  border-left-color: transparent;
+}
+
+.sidebar.collapsed .nav-item.active {
+  border-left-color: transparent;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.sidebar.collapsed .nav-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.375rem 0.625rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 300;
+}
+
+.sidebar.collapsed .nav-item::before {
   content: '';
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #2563eb;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  border: 4px solid transparent;
+  border-right-color: #1e293b;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 300;
 }
+
+.sidebar.collapsed .nav-item:hover::after,
+.sidebar.collapsed .nav-item:hover::before {
+  opacity: 1;
+}
+
+/* Collapse toggle button */
+
+.collapse-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.collapse-toggle:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ─── Content area ───────────────────────────────────────────── */
+
+.content-area {
+  margin-left: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.2s ease;
+}
+
+.content-area.sidebar-collapsed {
+  margin-left: 64px;
+}
+
+/* ─── Top header bar ─────────────────────────────────────────── */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.top-header-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.top-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+/* ─── Main content ───────────────────────────────────────────── */
 
 .main-content {
   flex: 1;
-  max-width: 1600px;
-  width: 100%;
-  margin: 0 auto;
   padding: 1.5rem 2rem;
 }
+
+/* ─── Page header ────────────────────────────────────────────── */
 
 .page-header {
   margin-bottom: 1.5rem;
@@ -290,6 +564,8 @@ body {
   color: #64748b;
   font-size: 0.938rem;
 }
+
+/* ─── Stats grid ─────────────────────────────────────────────── */
 
 .stats-grid {
   display: grid;
@@ -343,6 +619,8 @@ body {
   color: #2563eb;
 }
 
+/* ─── Card ───────────────────────────────────────────────────── */
+
 .card {
   background: white;
   border-radius: 10px;
@@ -366,6 +644,8 @@ body {
   color: #0f172a;
   letter-spacing: -0.025em;
 }
+
+/* ─── Table ──────────────────────────────────────────────────── */
 
 .table-container {
   overflow-x: auto;
@@ -406,6 +686,8 @@ tbody tr {
 tbody tr:hover {
   background: #f8fafc;
 }
+
+/* ─── Badge ──────────────────────────────────────────────────── */
 
 .badge {
   display: inline-block;
@@ -467,6 +749,8 @@ tbody tr:hover {
   color: #1e40af;
 }
 
+/* ─── Loading / Error ────────────────────────────────────────── */
+
 .loading {
   text-align: center;
   padding: 3rem;
@@ -482,5 +766,84 @@ tbody tr:hover {
   border-radius: 8px;
   margin: 1rem 0;
   font-size: 0.938rem;
+}
+
+/* ─── Responsive: auto-collapse below 1024px ─────────────────── */
+
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 64px;
+  }
+
+  .sidebar .nav-label {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sidebar .nav-item {
+    justify-content: center;
+    padding: 0.625rem;
+    border-left-color: transparent;
+  }
+
+  .sidebar .nav-item.active {
+    border-left-color: transparent;
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  .sidebar .nav-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.375rem 0.625rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 300;
+  }
+
+  .sidebar .nav-item::before {
+    content: '';
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    border: 4px solid transparent;
+    border-right-color: #1e293b;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 300;
+  }
+
+  .sidebar .nav-item:hover::after,
+  .sidebar .nav-item:hover::before {
+    opacity: 1;
+  }
+
+  .sidebar .logo-full {
+    display: none;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+  }
+
+  .content-area {
+    margin-left: 64px;
+  }
+
+  .content-area.sidebar-collapsed {
+    margin-left: 64px;
+  }
 }
 </style>

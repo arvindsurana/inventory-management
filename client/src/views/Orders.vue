@@ -5,6 +5,41 @@
       <p>{{ t('orders.description') }}</p>
     </div>
 
+    <div v-if="submittedOrders.length > 0" class="card submitted-orders-card">
+      <div class="card-header submitted-orders-header">
+        <h3 class="card-title">Submitted Restocking Orders ({{ submittedOrders.length }})</h3>
+        <span class="restocking-badge">Restocking</span>
+      </div>
+      <div class="table-container">
+        <table class="orders-table submitted-table">
+          <thead>
+            <tr>
+              <th class="col-order-number">Order Number</th>
+              <th class="col-items">Items</th>
+              <th class="col-status">Status</th>
+              <th class="col-date">Submitted Date</th>
+              <th class="col-date">Est. Delivery</th>
+              <th class="col-lead-time">Lead Time</th>
+              <th class="col-value">Total Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="order in submittedOrders" :key="order.id">
+              <td class="col-order-number"><strong>{{ order.order_number }}</strong></td>
+              <td class="col-items">{{ order.items.length }} item{{ order.items.length !== 1 ? 's' : '' }}</td>
+              <td class="col-status">
+                <span class="badge submitted">{{ order.status }}</span>
+              </td>
+              <td class="col-date">{{ formatDate(order.submitted_at) }}</td>
+              <td class="col-date">{{ formatDate(order.estimated_delivery) }}</td>
+              <td class="col-lead-time"><span class="lead-time">{{ order.lead_time_days }} days</span></td>
+              <td class="col-value"><strong>{{ currencySymbol }}{{ order.total_value.toLocaleString() }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
@@ -95,6 +130,7 @@ export default {
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    const submittedOrders = ref([])
 
     // Use shared filters
     const {
@@ -124,9 +160,18 @@ export default {
       }
     }
 
+    const loadSubmittedOrders = async () => {
+      try {
+        submittedOrders.value = await api.getSubmittedOrders()
+      } catch (err) {
+        console.error('Failed to load submitted orders:', err)
+      }
+    }
+
     // Watch for filter changes and reload data
     watch([selectedPeriod, selectedLocation, selectedCategory, selectedStatus], () => {
       loadOrders()
+      loadSubmittedOrders()
     })
 
     const getOrdersByStatus = (status) => {
@@ -153,13 +198,17 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadSubmittedOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      submittedOrders,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -275,5 +324,47 @@ export default {
 .item-meta {
   font-size: 0.813rem;
   color: #64748b;
+}
+
+/* Submitted orders card */
+.submitted-orders-card {
+  border-left: 3px solid #2563eb;
+  margin-bottom: 1.5rem;
+}
+
+.submitted-orders-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.restocking-badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.badge.submitted {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.col-lead-time {
+  width: 110px;
+}
+
+.lead-time {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.submitted-table {
+  table-layout: fixed;
+  width: 100%;
 }
 </style>

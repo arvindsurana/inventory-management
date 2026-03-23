@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe /c \"start http://localhost:3000\")",
+      "Bash(cmd.exe /c \"start http://localhost:8001/docs\")",
+      "Bash(python -c \"import fastapi; print\\(''FastAPI OK''\\)\")",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_install",
+      "Bash(taskkill //F //IM chrome.exe)",
+      "Bash(netstat -aon)",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_click"
+    ]
+  }
+}
